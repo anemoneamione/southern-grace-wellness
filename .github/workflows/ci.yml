@@ -1,0 +1,35 @@
+name: CI — Typecheck & Production Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Astro Check & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Astro & TypeScript diagnostics
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run check
+
+      - name: Build production static site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build

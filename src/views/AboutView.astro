@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import clinicInteriorImg from '@/assets/images/clinic-interior.jpg';
 import { getBookingCta, siteConfig, type Locale } from '@/config/site';
 import { suitePartners } from '@/data/partners';
 import { getUi } from '@/i18n/ui';
@@ -39,9 +41,14 @@ const cta = getBookingCta(lang);
     <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <div class="lg:col-span-6">
         <div class="overflow-hidden bg-sand aspect-[4/3]">
-          <img
-            src="/images/clinic-interior.jpg"
+          <Image
+            src={clinicInteriorImg}
             alt={isEs ? 'Interior del estudio Southern Grace Wellness' : 'Calm sunlit room at Southern Grace Wellness'}
+            widths={[480, 768, 1024]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            format="webp"
+            quality={82}
+            loading="eager"
             class="h-full w-full object-cover"
           />
         </div>

@@ -26,6 +26,7 @@ const fullTitle =
 const enUrl = getFullUrl(getRoute(currentRoute, 'en'), siteConfig.siteUrl);
 const esUrl = getFullUrl(getRoute(currentRoute, 'es'), siteConfig.siteUrl);
 const canonicalUrl = lang === 'en' ? enUrl : esUrl;
+const ogImageUrl = getFullUrl('/og-image.jpg', siteConfig.siteUrl);
 ---
 
 <!doctype html>
@@ -50,7 +51,14 @@ const canonicalUrl = lang === 'en' ? enUrl : esUrl;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.tagline[lang]}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Editorial Serif + Clean Sans Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

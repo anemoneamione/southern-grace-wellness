@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import skincareShelfImg from '@/assets/images/skincare-shelf.jpg';
 import { getSmsHref, siteConfig, type Locale } from '@/config/site';
 import {
   productCategories,
@@ -39,9 +41,14 @@ const categories = Object.keys(productCategories) as ProductCategory[];
       </div>
       <div class="lg:col-span-5">
         <div class="overflow-hidden bg-linen aspect-[4/3]">
-          <img
-            src="/images/skincare-shelf.jpg"
+          <Image
+            src={skincareShelfImg}
             alt={isEs ? 'Estante de suplementos y bienestar en estudio' : 'In-studio supplement and wellness shelf'}
+            widths={[480, 768, 1024]}
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            format="webp"
+            quality={82}
+            loading="eager"
             class="h-full w-full object-cover"
           />
         </div>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getBookingCta, getTelHref, siteConfig } from '@/config/site';
+
+const bookingCta = getBookingCta('en');
+---
+
+<BaseLayout
+  lang="en"
+  currentRoute="home"
+  title="Page Not Found"
+  description="The page you requested could not be found at Southern Grace Wellness in Harlingen, TX."
+>
+  <section class="section-container py-24 sm:py-32">
+    <div class="max-w-2xl mx-auto text-center space-y-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne-dark">
+        404 · {siteConfig.name}
+      </p>
+      <h1 class="font-serif text-5xl sm:text-6xl font-medium text-espresso leading-[1.06]">
+        We couldn’t find that page.
+      </h1>
+      <p class="font-serif italic text-2xl text-taupe">
+        No pudimos encontrar esa página.
+      </p>
+      <p class="text-sm sm:text-base text-taupe leading-relaxed max-w-lg mx-auto">
+        The link may have moved or expired. Return to our homepage, browse services &amp; supplements, or text us directly at{' '}
+        <a href={getTelHref()} class="text-espresso underline underline-offset-4 decoration-champagne whitespace-nowrap">
+          {siteConfig.contact.phoneDisplay}
+        </a>.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-3.5 max-w-md mx-auto pt-4">
+        <a href="/" class="btn-primary">English Home</a>
+        <a href="/es/" class="btn-outline">Inicio en Español</a>
+        <a href="/services" class="btn-outline">Services &amp; Pricing</a>
+        <a
+          href={bookingCta.href}
+          target={bookingCta.external ? '_blank' : undefined}
+          rel={bookingCta.external ? 'noopener noreferrer' : undefined}
+          class="btn-outline"
+        >
+          {bookingCta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
