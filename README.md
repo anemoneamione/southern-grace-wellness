@@ -1,6 +1,8 @@
 # Southern Grace Wellness — Harlingen, TX Website
 
-A fast, zero-PHI, bilingual (**English / Spanish**) storefront built with **Astro + TypeScript + Tailwind CSS v4** for **Southern Grace Wellness** in Harlingen, Texas (Rio Grande Valley).
+**Live Preview:** https://southern-grace-wellness.southerngracewellness.workers.dev
+
+A fast, zero-PHI, bilingual (**English / Spanish**) storefront built with **Astro + TypeScript + Tailwind CSS v4** and deployed to **Cloudflare Workers Static Assets** for **Southern Grace Wellness** in Harlingen, Texas (Rio Grande Valley).
 
 ## Highlights & Architecture
 
