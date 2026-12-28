@@ -1,0 +1,65 @@
+---
+import { siteConfig, type Locale } from '@/config/site';
+import { services } from '@/data/services';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['HealthAndBeautyBusiness', 'LocalBusiness'],
+  name: siteConfig.name,
+  description: siteConfig.tagline[lang],
+  url: siteConfig.siteUrl,
+  telephone: siteConfig.contact.phoneE164,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.location.street,
+    addressLocality: siteConfig.location.city,
+    addressRegion: siteConfig.location.state,
+    postalCode: siteConfig.location.zip,
+    addressCountry: siteConfig.location.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.location.coordinates.latitude,
+    longitude: siteConfig.location.coordinates.longitude,
+  },
+  areaServed: siteConfig.location.serviceAreas.map((city) => ({
+    '@type': 'City',
+    name: `${city}, TX`,
+  })),
+  openingHoursSpecification: siteConfig.hours
+    .filter((h) => h.schemaDays.length > 0)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.schemaDays,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.reviews.rating,
+    reviewCount: siteConfig.reviews.count,
+  },
+  availableLanguage: ['English', 'Spanish'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'es' ? 'Servicios de Southern Grace Wellness' : 'Southern Grace Wellness Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.name[lang],
+        description: s.description[lang],
+      },
+    })),
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

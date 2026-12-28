@@ -1,0 +1,76 @@
+---
+import '@/styles/global.css';
+import { siteConfig, type Locale } from '@/config/site';
+import type { RouteKey } from '@/i18n/ui';
+import { getFullUrl, getRoute } from '@/i18n/utils';
+import PromoBanner from '@/components/PromoBanner.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import MobileActionBar from '@/components/MobileActionBar.astro';
+import JsonLd from '@/components/JsonLd.astro';
+
+interface Props {
+  lang: Locale;
+  currentRoute: RouteKey;
+  title: string;
+  description: string;
+}
+
+const { lang, currentRoute, title, description } = Astro.props;
+
+const fullTitle =
+  currentRoute === 'home'
+    ? `${siteConfig.name} | ${siteConfig.tagline[lang]}`
+    : `${title} | ${siteConfig.name}`;
+
+const enUrl = getFullUrl(getRoute(currentRoute, 'en'), siteConfig.siteUrl);
+const esUrl = getFullUrl(getRoute(currentRoute, 'es'), siteConfig.siteUrl);
+const canonicalUrl = lang === 'en' ? enUrl : esUrl;
+---
+
+<!doctype html>
+<html lang={lang === 'es' ? 'es-US' : 'en-US'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Canonical & Bilingual SEO hreflang -->
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en-US" href={enUrl} />
+    <link rel="alternate" hreflang="es-US" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Editorial Serif + Clean Sans Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured LocalBusiness / MedicalBusiness Schema -->
+    <JsonLd lang={lang} />
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-ivory text-espresso">
+    <PromoBanner lang={lang} />
+    <Header lang={lang} currentRoute={currentRoute} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <MobileActionBar lang={lang} />
+  </body>
+</html>

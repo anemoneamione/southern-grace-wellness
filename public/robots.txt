@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://southerngracewellness.com/sitemap-index.xml

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig, type Locale } from '@/config/site';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang);
+const isEs = lang === 'es';
+---
+
+<BaseLayout
+  lang={lang}
+  currentRoute="legal"
+  title={t.legalPage.title}
+  description={t.legalPage.subtitle}
+>
+  <section class="bg-sand/65 border-b border-linen py-16">
+    <div class="section-container max-w-3xl space-y-3">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne-dark">
+        {siteConfig.name}
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium text-espresso">
+        {t.legalPage.title}
+      </h1>
+      <p class="text-base text-taupe">{t.legalPage.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="section-container py-16 max-w-3xl space-y-10 text-sm sm:text-base text-charcoal leading-relaxed">
+    <div class="space-y-3 border-b border-linen pb-8">
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
+        {isEs ? '1. Privacidad del Sitio Web (Cero Datos Médicos)' : '1. Website Privacy Policy (Zero-PHI Storefront)'}
+      </h2>
+      <p>
+        {isEs
+          ? `${siteConfig.name} utiliza este sitio web únicamente para compartir información clara sobre servicios, precios, suplementos en tienda y promociones. Este sitio no incluye formularios médicos ni almacena Información Médica Protegida (PHI).`
+          : `${siteConfig.name} operates this website strictly as an informational storefront for services, transparent pricing, stocked supplements, and seasonal specials. This website does not host medical intake forms and does not collect or store Protected Health Information (PHI).`}
+      </p>
+    </div>
+
+    <div class="space-y-3 border-b border-linen pb-8">
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
+        {isEs ? '2. Aviso sobre Suplementos Alimenticios (FDA)' : '2. Dietary Supplement Disclaimer (FDA)'}
+      </h2>
+      <p>{siteConfig.compliance.fdaSupplementDisclaimer[lang]}</p>
+    </div>
+
+    <div class="space-y-3 border-b border-linen pb-8">
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
+        {isEs ? '3. Especialistas en Cabina Independiente' : '3. Independent Studio Suite Partners'}
+      </h2>
+      <p>{siteConfig.compliance.independentPartnersNotice[lang]}</p>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
+        {isEs ? '4. Aviso de Servicios y Resultados' : '4. General Wellness & Results Notice'}
+      </h2>
+      <p>{siteConfig.compliance.wellnessStatement[lang]}</p>
+      <p class="text-taupe text-sm">{siteConfig.compliance.resultsDisclaimer[lang]}</p>
+    </div>
+  </section>
+</BaseLayout>

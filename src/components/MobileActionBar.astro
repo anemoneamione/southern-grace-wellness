@@ -1,0 +1,31 @@
+---
+import { getBookingCta, getTelHref, type Locale } from '@/config/site';
+import { getUi } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang);
+const bookingCta = getBookingCta(lang);
+---
+
+<div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-ivory border-t border-linen">
+  <div class="grid grid-cols-2 divide-x divide-linen">
+    <a
+      href={getTelHref()}
+      class="flex items-center justify-center py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso bg-ivory"
+    >
+      {t.mobileBar.call}
+    </a>
+    <a
+      href={bookingCta.href}
+      target={bookingCta.external ? '_blank' : undefined}
+      rel={bookingCta.external ? 'noopener noreferrer' : undefined}
+      class="flex items-center justify-center py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-ivory bg-espresso"
+    >
+      {bookingCta.external ? t.mobileBar.book : t.mobileBar.text}
+    </a>
+  </div>
+</div>
