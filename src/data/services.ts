@@ -1,4 +1,8 @@
-export type ServiceCategory = 'hydrafacial' | 'red-light' | 'consultations';
+export type ServiceCategory =
+  | 'hydrafacial'
+  | 'injectables'
+  | 'red-light'
+  | 'consultations';
 
 export interface ServiceItem {
   id: string;
@@ -8,17 +12,46 @@ export interface ServiceItem {
   price: string;
   priceUnit?: { en: string; es: string };
   duration: string;
+  providerNote?: { en: string; es: string };
   popular?: boolean;
-  requiresConsultation?: boolean;
 }
 
 export const serviceCategories: Record<
   ServiceCategory,
-  { en: string; es: string }
+  { en: string; es: string; intro: { en: string; es: string } }
 > = {
-  hydrafacial: { en: 'HydraFacial', es: 'HydraFacial' },
-  'red-light': { en: 'Red Light Therapy', es: 'Terapia de Luz Roja' },
-  consultations: { en: 'Wellness & Consults', es: 'Bienestar y Consultas' },
+  hydrafacial: {
+    en: 'HydraFacial Treatments',
+    es: 'Tratamientos HydraFacial',
+    intro: {
+      en: 'Unhurried, restorative facials in a calm private room.',
+      es: 'Faciales restauradores y sin prisas en cabina privada.',
+    },
+  },
+  injectables: {
+    en: 'Injectables & Medical Aesthetics',
+    es: 'Inyectables y Estética Médica',
+    intro: {
+      en: 'Scheduled by appointment with our visiting Texas-licensed Nurse Practitioners.',
+      es: 'Agendados con cita previa junto a nuestras Enfermeras Practicantes (NP) con licencia en Texas.',
+    },
+  },
+  'red-light': {
+    en: 'Red Light Therapy',
+    es: 'Terapia de Luz Roja',
+    intro: {
+      en: 'Gentle, non-invasive sessions supporting comfort, recovery, and skin vitality.',
+      es: 'Sesiones suaves no invasivas para comodidad, recuperación y vitalidad de la piel.',
+    },
+  },
+  consultations: {
+    en: 'Wellness & Supplement Consultations',
+    es: 'Consultas de Bienestar y Suplementos',
+    intro: {
+      en: 'One-on-one guidance for Pure Encapsulations® vitamins and Earth Fed Muscle® proteins.',
+      es: 'Orientación personal sobre vitaminas Pure Encapsulations® y proteínas Earth Fed Muscle®.',
+    },
+  },
 };
 
 /**
@@ -35,8 +68,8 @@ export const services: ServiceItem[] = [
       es: 'HydraFacial Signature Extendido',
     },
     description: {
-      en: 'Our unhurried, deeply restorative full-experience HydraFacial—deep pore cleansing, gentle resurfacing, painless extractions, customized serum infusion, and calming finishing care in a cozy private room.',
-      es: 'Nuestro HydraFacial completo y sin prisas: limpieza profunda de poros, exfoliación suave, extracciones sin dolor, infusión personalizada de sueros y cuidado calmante en cabina privada.',
+      en: 'Our unhurried, deeply restorative full-experience HydraFacial—deep pore cleansing, gentle resurfacing, painless extractions, customized serum infusion, and calming finishing care.',
+      es: 'Nuestro HydraFacial completo y sin prisas: limpieza profunda de poros, exfoliación suave, extracciones sin dolor, infusión personalizada de sueros y cuidado calmante.',
     },
     price: '$280',
     priceUnit: { en: 'full session', es: 'sesión completa' },
@@ -57,6 +90,46 @@ export const services: ServiceItem[] = [
     price: '$315',
     priceUnit: { en: 'combined session', es: 'sesión combinada' },
     duration: '90 – 120 min',
+    popular: true,
+  },
+  {
+    id: 'dermal-fillers',
+    category: 'injectables',
+    name: {
+      en: 'Dermal Fillers (Lips, Cheeks & Facial Balancing)',
+      es: 'Rellenos Dérmicos (Labios, Mejillas y Armonización)',
+    },
+    description: {
+      en: 'Natural-looking hydration, gentle volume restoration, and balanced facial contouring customized during an in-person clinical consultation.',
+      es: 'Hidratación de aspecto natural, restauración suave de volumen y contorno facial equilibrado tras consulta clínica en persona.',
+    },
+    price: 'Ask for Quote',
+    priceUnit: { en: 'per syringe · consult included', es: 'por jeringa · incluye consulta' },
+    duration: '45 – 60 min',
+    providerNote: {
+      en: 'By Appointment · Licensed Nurse Practitioner',
+      es: 'Con Cita Previa · Enfermera Practicante (NP)',
+    },
+    popular: true,
+  },
+  {
+    id: 'neurotoxins',
+    category: 'injectables',
+    name: {
+      en: 'Wrinkle Relaxers (Neurotoxins)',
+      es: 'Relajantes de Líneas de Expresión (Neurotoxinas)',
+    },
+    description: {
+      en: 'Soften forehead lines, frown lines, and crow’s feet while keeping natural, rested facial expression.',
+      es: 'Suaviza líneas de frente, entrecejo y patas de gallo conservando una expresión fresca y natural.',
+    },
+    price: 'Ask for Rate',
+    priceUnit: { en: 'per unit · NP appointment', es: 'por unidad · cita con NP' },
+    duration: '30 min',
+    providerNote: {
+      en: 'By Appointment · Licensed Nurse Practitioner',
+      es: 'Con Cita Previa · Enfermera Practicante (NP)',
+    },
     popular: true,
   },
   {

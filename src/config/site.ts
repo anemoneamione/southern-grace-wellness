@@ -14,8 +14,8 @@ export const siteConfig = {
   subtitle: 'Wellness · Harlingen',
   siteUrl: 'https://southerngracewellness.com', // Update once final domain is registered
   tagline: {
-    en: 'HydraFacial, Red Light Therapy & Curated Supplements in Harlingen, TX',
-    es: 'HydraFacial, Terapia de Luz Roja y Suplementos en Harlingen, TX',
+    en: 'HydraFacial, Injectables, Red Light Therapy & Supplements in Harlingen, TX',
+    es: 'HydraFacial, Inyectables, Terapia de Luz Roja y Suplementos en Harlingen, TX',
   },
 
   contact: {
@@ -121,21 +121,29 @@ export const siteConfig = {
 
   /**
    * COMPLIANCE & TRANSPARENCY NOTICES
-   * Tailored specifically to aesthetic skincare, red light wellness, retail
-   * supplements (FDA DSHEA), and independent studio suite partners.
+   * Covers studio facials/red light, by-appointment Nurse Practitioner
+   * injectables (Texas Medical Board delegation), retail supplements (FDA DSHEA),
+   * and independent studio suite partners.
+   * TODO: Add supervising physician's exact name/credentials in `medicalDirector`
+   * once confirmed with the owner before final public ad launch.
    */
   compliance: {
+    medicalDirector: '', // e.g. 'Dr. Jane Smith, MD' — automatically displayed when filled in
     wellnessStatement: {
-      en: 'Southern Grace Wellness provides non-invasive aesthetic skincare, red light wellness sessions, and curated practitioner-grade supplements in Harlingen, Texas.',
-      es: 'Southern Grace Wellness ofrece cuidado facial estético no invasivo, sesiones de terapia de luz roja y suplementos seleccionados de grado profesional en Harlingen, Texas.',
+      en: 'Southern Grace Wellness offers HydraFacials, Red Light Therapy, curated retail supplements, and by-appointment injectable aesthetics in Harlingen, Texas.',
+      es: 'Southern Grace Wellness ofrece HydraFaciales, Terapia de Luz Roja, suplementos seleccionados y estética inyectable con cita previa en Harlingen, Texas.',
+    },
+    npSupervisionStatement: {
+      en: 'Injectable treatments (such as neurotoxins and dermal fillers) are scheduled by appointment only and performed by Texas-licensed Nurse Practitioners operating under physician delegation and medical supervision.',
+      es: 'Los tratamientos inyectables (como neurotoxinas y rellenos dérmicos) se agendan únicamente con cita previa y son realizados por Enfermeras Practicantes (NP) con licencia en Texas bajo supervisión médica.',
     },
     fdaSupplementDisclaimer: {
       en: 'Statements regarding dietary supplements (including Pure Encapsulations® and Earth Fed Muscle®) have not been evaluated by the FDA and are not intended to diagnose, treat, cure, or prevent any disease.',
       es: 'Las declaraciones sobre suplementos alimenticios (incluyendo Pure Encapsulations® y Earth Fed Muscle®) no han sido evaluadas por la FDA y no tienen como fin diagnosticar, tratar, curar ni prevenir enfermedades.',
     },
     resultsDisclaimer: {
-      en: 'Individual results vary. Pricing shown is transparent and updated regularly; please text or call us to confirm current availability and package options.',
-      es: 'Los resultados individuales varían. Los precios mostrados son transparentes y se actualizan regularmente; escríbenos o llámanos para confirmar disponibilidad actual.',
+      en: 'Individual results vary. Pricing shown is transparent and updated regularly; medical treatments require an in-person clinical evaluation to confirm eligibility.',
+      es: 'Los resultados individuales varían. Los precios mostrados son transparentes y se actualizan regularmente; los tratamientos médicos requieren evaluación clínica en persona.',
     },
     independentPartnersNotice: {
       en: 'Independent specialists operating inside Southern Grace Wellness lease private studio suites and manage their own scheduling, pricing, and client care separately.',

@@ -31,7 +31,7 @@ export const ui = {
       eyebrow: '1901 Bell St, Ste A · Harlingen, Texas',
       heroTitle: 'Unhurried Care, Honest Pricing.',
       heroSubtitle:
-        'Extended HydraFacials, Red Light Therapy, Pure Encapsulations supplements, and Earth Fed Muscle proteins in a warm, comfortable Harlingen studio.',
+        'Extended HydraFacials, Nurse Practitioner injectables by appointment, Red Light Therapy, Pure Encapsulations supplements, and Earth Fed Muscle proteins in a warm Harlingen studio.',
       primaryCta: 'Text to Book',
       secondaryCta: 'View Services & Pricing',
       promosHeading: 'Current Specials',
@@ -65,12 +65,12 @@ export const ui = {
           a: 'We never rush a facial. Our Signature Extended HydraFacial lasts one to two full hours ($280) so your skin receives thorough, calm, restorative attention from start to finish.',
         },
         {
-          q: 'Can I stop by just to buy Pure Encapsulations or Earth Fed Muscle?',
-          a: 'Yes! You do not need an appointment to shop our supplement and protein shelf. Text us ahead if you want us to verify a flavor or hold a bottle or tub at the front desk.',
+          q: 'How do injectable appointments (fillers & neurotoxins) work?',
+          a: 'Our Texas-licensed Nurse Practitioners come into the studio specifically for scheduled client bookings. Text or call (956) 368-0836 so we can coordinate a convenient appointment time and clinical consultation.',
         },
         {
-          q: 'How do I book with the in-house sonographer or lash artist?',
-          a: 'Our sonographer and lash artist are independent suite partners who manage their own schedules separately. Text or call us and we will gladly pass along their direct booking details.',
+          q: 'Can I stop by just to buy Pure Encapsulations or Earth Fed Muscle?',
+          a: 'Yes! You do not need an appointment to shop our supplement and protein shelf. Text us ahead if you want us to verify a flavor or hold a bottle or tub at the front desk.',
         },
       ],
       ctaBannerTitle: 'Come Visit Us on Bell Street',
@@ -80,7 +80,7 @@ export const ui = {
     servicesPage: {
       title: 'Services & Transparent Pricing',
       subtitle:
-        'Unhurried HydraFacials and relaxing Red Light Therapy in Harlingen, TX. Tap any service to text us directly for availability.',
+        'Unhurried HydraFacials, by-appointment Nurse Practitioner injectables, and relaxing Red Light Therapy in Harlingen, TX. Scroll to view everything openly—no hidden menus.',
       allCategories: 'All Services',
       popularBadge: 'Popular',
       inquireBtn: 'Text to Book',
@@ -182,7 +182,7 @@ export const ui = {
       eyebrow: '1901 Bell St, Ste A · Harlingen, Texas',
       heroTitle: 'Cuidado Sin Prisas, Precios Claros.',
       heroSubtitle:
-        'HydraFaciales extendidos, Terapia de Luz Roja, suplementos Pure Encapsulations y proteínas Earth Fed Muscle en un estudio cálido y acogedor en Harlingen.',
+        'HydraFaciales extendidos, inyectables con Enfermeras Practicantes (NP) con cita previa, Terapia de Luz Roja, suplementos Pure Encapsulations y proteínas Earth Fed Muscle en Harlingen.',
       primaryCta: 'Agendar por Mensaje',
       secondaryCta: 'Ver Servicios y Precios',
       promosHeading: 'Promociones Actuales',
@@ -216,12 +216,12 @@ export const ui = {
           a: 'Nunca apresuramos un facial. Nuestro HydraFacial Signature Extendido dura de una a dos horas ($280) para que tu piel reciba cuidado profundo y relajante de principio a fin.',
         },
         {
-          q: '¿Puedo pasar solo a comprar Pure Encapsulations o Earth Fed Muscle?',
-          a: '¡Sí! No necesitas cita para comprar suplementos o proteínas. Escríbenos antes si deseas confirmar algún sabor o apartar tu producto en recepción.',
+          q: '¿Cómo funcionan las citas de inyectables (rellenos y neurotoxinas)?',
+          a: 'Nuestras Enfermeras Practicantes (NP) con licencia en Texas acuden al estudio especialmente para clientes con cita agendada. Escríbenos o llama al (956) 368-0836 para coordinar tu horario y consulta clínica.',
         },
         {
-          q: '¿Cómo agendo con la sonografista o la especialista en pestañas?',
-          a: 'Tanto la sonografista como la especialista en pestañas operan cabinas independientes con sus propias agendas. Escríbenos o llámanos y con gusto te compartimos su contacto directo.',
+          q: '¿Puedo pasar solo a comprar Pure Encapsulations o Earth Fed Muscle?',
+          a: '¡Sí! No necesitas cita para comprar suplementos o proteínas. Escríbenos antes si deseas confirmar algún sabor o apartar tu producto en recepción.',
         },
       ],
       ctaBannerTitle: 'Visítanos en Bell Street',
@@ -231,7 +231,7 @@ export const ui = {
     servicesPage: {
       title: 'Servicios y Precios Claros',
       subtitle:
-        'HydraFaciales sin prisas y Terapia de Luz Roja en Harlingen, TX. Toca cualquier servicio para escribirnos y consultar disponibilidad.',
+        'HydraFaciales sin prisas, inyectables con cita previa junto a nuestras NP y Terapia de Luz Roja en Harlingen, TX. Desliza para ver todo claramente sin filtros ocultos.',
       allCategories: 'Todos los Servicios',
       popularBadge: 'Popular',
       inquireBtn: 'Agendar por Mensaje',

@@ -112,11 +112,14 @@ const year = new Date().getFullYear();
 
       <!-- Policies & Notices -->
       <div>
-        <h3 class="font-sans text-[11px] uppercase tracking-[0.2em] text-champagne-light font-semibold mb-5">
+        <h3 class="font-sans text-xs uppercase tracking-[0.18em] text-champagne-light font-semibold mb-5">
           {t.footer.complianceHeading}
         </h3>
-        <div class="space-y-3 text-xs text-ivory/70 leading-relaxed">
-          <p>{siteConfig.compliance.wellnessStatement[lang]}</p>
+        <div class="space-y-3 text-xs text-ivory/75 leading-relaxed">
+          <p>{siteConfig.compliance.npSupervisionStatement[lang]}</p>
+          {siteConfig.compliance.medicalDirector && (
+            <p class="text-white font-medium">{siteConfig.compliance.medicalDirector}</p>
+          )}
           <p>{siteConfig.compliance.independentPartnersNotice[lang]}</p>
           <p class="pt-1">
             <a

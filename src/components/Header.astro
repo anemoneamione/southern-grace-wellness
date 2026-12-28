@@ -39,7 +39,7 @@ const navLinks: { key: RouteKey; label: string }[] = [
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
       {
         navLinks.map((item) => {
           const isActive = currentRoute === item.key;
@@ -47,10 +47,10 @@ const navLinks: { key: RouteKey; label: string }[] = [
             <a
               href={getRoute(item.key, lang)}
               class:list={[
-                'text-[11px] uppercase tracking-[0.18em] font-medium transition-colors py-1.5 whitespace-nowrap',
+                'text-xs uppercase tracking-[0.14em] font-medium transition-colors py-1.5 whitespace-nowrap',
                 isActive
-                  ? 'text-espresso border-b border-espresso'
-                  : 'text-taupe hover:text-espresso',
+                  ? 'text-espresso border-b border-espresso font-semibold'
+                  : 'text-charcoal/75 hover:text-espresso',
               ]}
             >
               {item.label}
@@ -61,17 +61,17 @@ const navLinks: { key: RouteKey; label: string }[] = [
     </nav>
 
     <!-- Desktop Actions -->
-    <div class="hidden md:flex items-center gap-5 shrink-0">
+    <div class="hidden md:flex items-center gap-4 shrink-0">
       <a
         href={alternatePath}
-        class="text-[11px] uppercase tracking-[0.18em] font-semibold text-taupe hover:text-espresso transition-colors whitespace-nowrap"
+        class="border border-linen px-3 py-1.5 text-xs uppercase tracking-[0.14em] font-semibold text-espresso hover:border-espresso transition-colors whitespace-nowrap"
         hreflang={lang === 'en' ? 'es-US' : 'en-US'}
       >
         {t.nav.switchLang}
       </a>
       <a
         href={getTelHref()}
-        class="hidden xl:inline-block text-xs tracking-[0.06em] text-charcoal hover:text-champagne-dark transition-colors whitespace-nowrap"
+        class="hidden xl:inline-block text-sm font-medium text-espresso hover:text-champagne-dark transition-colors whitespace-nowrap"
       >
         {siteConfig.contact.phoneDisplay}
       </a>
@@ -86,12 +86,12 @@ const navLinks: { key: RouteKey; label: string }[] = [
     </div>
 
     <!-- Mobile Controls -->
-    <div class="flex md:hidden items-center gap-4">
+    <div class="flex md:hidden items-center gap-3">
       <a
         href={alternatePath}
-        class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso"
+        class="border border-linen px-3 py-2 text-xs uppercase tracking-[0.14em] font-semibold text-espresso"
       >
-        {lang === 'en' ? 'ES' : 'EN'}
+        {lang === 'en' ? 'Español' : 'English'}
       </a>
       <button
         id="mobile-menu-toggle"

@@ -58,9 +58,12 @@ const isEs = lang === 'es';
 
     <div class="space-y-3">
       <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
-        {isEs ? '4. Aviso de Servicios y Resultados' : '4. General Wellness & Results Notice'}
+        {isEs ? '4. Citas Médicas (NP), Supervisión y Resultados' : '4. Nurse Practitioner Injectables & Results Notice'}
       </h2>
-      <p>{siteConfig.compliance.wellnessStatement[lang]}</p>
+      <p>{siteConfig.compliance.npSupervisionStatement[lang]}</p>
+      {siteConfig.compliance.medicalDirector && (
+        <p class="font-medium text-espresso">{siteConfig.compliance.medicalDirector}</p>
+      )}
       <p class="text-taupe text-sm">{siteConfig.compliance.resultsDisclaimer[lang]}</p>
     </div>
   </section>
