@@ -12,20 +12,20 @@ const t = getUi(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-espresso text-ivory/90">
+<footer class="bg-sage-dark text-ivory/90">
   <div class="section-container py-16 sm:py-20">
     <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
       <!-- Brand -->
       <div class="space-y-4">
         <div>
-          <p class="font-serif text-2xl tracking-[0.06em] uppercase text-white font-semibold">
+          <p class="font-serif text-2xl font-medium tracking-tight text-white">
             {siteConfig.shortName}
           </p>
-          <p class="text-[10px] uppercase tracking-[0.24em] text-champagne-light mt-1">
-            {siteConfig.subtitle} · Texas
+          <p class="text-xs text-champagne-light mt-1">
+            {siteConfig.subtitle}, Texas
           </p>
         </div>
-        <p class="text-sm text-ivory/70 leading-relaxed">
+        <p class="text-sm text-ivory/80 leading-relaxed">
           {siteConfig.tagline[lang]}
         </p>
 
@@ -62,17 +62,17 @@ const year = new Date().getFullYear();
           </a>
         </div>
 
-        <p class="text-xs text-ivory/50 leading-relaxed pt-1">
+        <p class="text-xs text-ivory/60 leading-relaxed pt-1">
           {t.footer.servingAreas}: {siteConfig.location.serviceAreas.join(', ')}
         </p>
       </div>
 
       <!-- Explore -->
       <div>
-        <h3 class="font-sans text-[11px] uppercase tracking-[0.2em] text-champagne-light font-semibold mb-5">
+        <h3 class="font-sans text-sm font-semibold text-champagne-light mb-5">
           {t.footer.quickLinks}
         </h3>
-        <ul class="space-y-2.5 text-sm text-ivory/75">
+        <ul class="space-y-2.5 text-sm text-ivory/80">
           <li><a href={getRoute('services', lang)} class="hover:text-white transition-colors">{t.nav.services}</a></li>
           <li><a href={getRoute('products', lang)} class="hover:text-white transition-colors">{t.nav.products}</a></li>
           <li><a href={getRoute('promotions', lang)} class="hover:text-white transition-colors">{t.nav.promotions}</a></li>
@@ -83,25 +83,25 @@ const year = new Date().getFullYear();
 
       <!-- Contact & Hours -->
       <div>
-        <h3 class="font-sans text-[11px] uppercase tracking-[0.2em] text-champagne-light font-semibold mb-5">
+        <h3 class="font-sans text-sm font-semibold text-champagne-light mb-5">
           {t.footer.contactHeading}
         </h3>
-        <address class="not-italic text-sm text-ivory/75 space-y-2">
+        <address class="not-italic text-sm text-ivory/80 space-y-2">
           <p>
             {siteConfig.location.building}<br />
             {siteConfig.location.street}<br />
             {siteConfig.location.city}, {siteConfig.location.state} {siteConfig.location.zip}
           </p>
           <p class="pt-1">
-            <a href={getTelHref()} class="text-white hover:text-champagne-light transition-colors">
+            <a href={getTelHref()} class="text-white hover:text-champagne-light transition-colors font-medium">
               {siteConfig.contact.phoneDisplay}
             </a>
           </p>
-          <div class="text-xs text-ivory/55 pt-2 space-y-1">
+          <div class="text-xs text-ivory/65 pt-2 space-y-1">
             {
               siteConfig.hours.map((row) => (
                 <p>
-                  <span class="text-ivory/80">{row.days[lang]}:</span>{' '}
+                  <span class="text-ivory/90">{row.days[lang]}:</span>{' '}
                   {typeof row.time === 'string' ? row.time : row.time[lang]}
                 </p>
               ))
@@ -112,10 +112,10 @@ const year = new Date().getFullYear();
 
       <!-- Policies & Notices -->
       <div>
-        <h3 class="font-sans text-xs uppercase tracking-[0.18em] text-champagne-light font-semibold mb-5">
+        <h3 class="font-sans text-sm font-semibold text-champagne-light mb-5">
           {t.footer.complianceHeading}
         </h3>
-        <div class="space-y-3 text-xs text-ivory/75 leading-relaxed">
+        <div class="space-y-3 text-xs text-ivory/80 leading-relaxed">
           <p>{siteConfig.compliance.npSupervisionStatement[lang]}</p>
           {siteConfig.compliance.medicalDirector && (
             <p class="text-white font-medium">{siteConfig.compliance.medicalDirector}</p>
@@ -133,7 +133,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-14 pt-8 border-t border-white/10 space-y-2.5 text-xs text-ivory/50">
+    <div class="mt-14 pt-8 border-t border-white/15 space-y-2.5 text-xs text-ivory/65">
       <p>{siteConfig.compliance.fdaSupplementDisclaimer[lang]}</p>
       <p>{siteConfig.compliance.resultsDisclaimer[lang]}</p>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">

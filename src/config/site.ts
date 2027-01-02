@@ -11,7 +11,7 @@ export type BookingMode = 'direct' | 'vagaro';
 export const siteConfig = {
   name: 'Southern Grace Wellness',
   shortName: 'Southern Grace',
-  subtitle: 'Wellness · Harlingen',
+  subtitle: 'Wellness in Harlingen',
   siteUrl: 'https://southerngracewellness.com', // Update once final domain is registered
   tagline: {
     en: 'HydraFacial, Injectables, Red Light Therapy & Supplements in Harlingen, TX',
@@ -181,6 +181,6 @@ export function getBookingCta(lang: Locale, topic?: string) {
   return {
     href: getSmsHref(defaultMsg),
     external: false,
-    label: lang === 'es' ? 'Agendar por Mensaje' : 'Text to Book',
+    label: lang === 'es' ? 'Agendar por mensaje' : 'Text to book',
   };
 }

@@ -28,13 +28,13 @@ export const ui = {
       viewAll: 'View Specials',
     },
     home: {
-      eyebrow: '1901 Bell St, Ste A · Harlingen, Texas',
-      heroTitle: 'Unhurried Care, Honest Pricing.',
+      eyebrow: '1901 Bell St, Ste A · Harlingen, TX',
+      heroTitle: 'Cozy care that feels like home.',
       heroSubtitle:
-        'Extended HydraFacials, Nurse Practitioner injectables by appointment, Red Light Therapy, Pure Encapsulations supplements, and Earth Fed Muscle proteins in a warm Harlingen studio.',
-      primaryCta: 'Text to Book',
-      secondaryCta: 'View Services & Pricing',
-      promosHeading: 'Current Specials',
+        'Slow down with unhurried HydraFacials, Red Light Therapy, by-appointment Nurse Practitioner injectables, and our stocked Pure Encapsulations and Earth Fed Muscle shelf—right in a cozy Harlingen studio.',
+      primaryCta: 'Text to book',
+      secondaryCta: 'See services & pricing',
+      promosHeading: 'This season’s specials',
       promosSub: 'Seasonal studio offers available now at our Bell Street location in Harlingen.',
       viewAllPromos: 'All Specials',
       servicesHeading: 'Treatments & Pricing',
@@ -83,7 +83,7 @@ export const ui = {
         'Unhurried HydraFacials, by-appointment Nurse Practitioner injectables, and relaxing Red Light Therapy in Harlingen, TX. Scroll to view everything openly—no hidden menus.',
       allCategories: 'All Services',
       popularBadge: 'Popular',
-      inquireBtn: 'Text to Book',
+      inquireBtn: 'Text to book',
       pricingNote:
         'All prices are listed in USD. Package savings and current studio specials may apply—check our Specials page before texting.',
     },
@@ -93,7 +93,7 @@ export const ui = {
         'We stock trusted Pure Encapsulations® vitamins and clean Earth Fed Muscle® grass-fed protein tubs right in our Harlingen studio. Text us to check inventory or hold items for quick pickup.',
       allCategories: 'All Products',
       pickupBadge: 'In-Studio Pickup',
-      reserveBtn: 'Text to Reserve',
+      reserveBtn: 'Text to reserve',
       notOnlineNote:
         'All supplements and protein tubs are purchased directly in-studio in Harlingen so we can guarantee authentic storage and help you choose the right fit.',
     },
@@ -101,7 +101,7 @@ export const ui = {
       title: 'Specials & Studio Packages',
       subtitle:
         'Seasonal pairings and savings on HydraFacials, Red Light Therapy packs, and in-studio supplement bundles. Mention the code when texting or calling.',
-      claimBtn: 'Text to Claim',
+      claimBtn: 'Text to claim',
       validThrough: 'Valid through',
       codeLabel: 'Mention',
       emptyState:
@@ -160,8 +160,8 @@ export const ui = {
     },
     mobileBar: {
       call: 'Call',
-      text: 'Text to Book',
-      book: 'Book Now',
+      text: 'Text to book',
+      book: 'Book now',
     },
   },
   es: {
@@ -179,13 +179,13 @@ export const ui = {
       viewAll: 'Ver Promociones',
     },
     home: {
-      eyebrow: '1901 Bell St, Ste A · Harlingen, Texas',
-      heroTitle: 'Cuidado Sin Prisas, Precios Claros.',
+      eyebrow: '1901 Bell St, Ste A · Harlingen, TX',
+      heroTitle: 'Un espacio cálido que se siente como casa.',
       heroSubtitle:
-        'HydraFaciales extendidos, inyectables con Enfermeras Practicantes (NP) con cita previa, Terapia de Luz Roja, suplementos Pure Encapsulations y proteínas Earth Fed Muscle en Harlingen.',
-      primaryCta: 'Agendar por Mensaje',
-      secondaryCta: 'Ver Servicios y Precios',
-      promosHeading: 'Promociones Actuales',
+        'Relájate con HydraFaciales sin prisas, Terapia de Luz Roja, inyectables con cita junto a nuestras NP, y nuestra estantería de Pure Encapsulations y Earth Fed Muscle en un estudio acogedor en Harlingen.',
+      primaryCta: 'Agendar por mensaje',
+      secondaryCta: 'Ver servicios y precios',
+      promosHeading: 'Promociones de temporada',
       promosSub: 'Ofertas de temporada disponibles ahora en nuestra ubicación en Bell Street, Harlingen.',
       viewAllPromos: 'Todas las Promociones',
       servicesHeading: 'Tratamientos y Precios',
@@ -234,7 +234,7 @@ export const ui = {
         'HydraFaciales sin prisas, inyectables con cita previa junto a nuestras NP y Terapia de Luz Roja en Harlingen, TX. Desliza para ver todo claramente sin filtros ocultos.',
       allCategories: 'Todos los Servicios',
       popularBadge: 'Popular',
-      inquireBtn: 'Agendar por Mensaje',
+      inquireBtn: 'Agendar por mensaje',
       pricingNote:
         'Todos los precios están en USD. Pueden aplicar paquetes o promociones actuales—revisa nuestra página de Promociones.',
     },
@@ -244,7 +244,7 @@ export const ui = {
         'Contamos con vitaminas Pure Encapsulations® y proteínas limpias Earth Fed Muscle® directamente en nuestro estudio en Harlingen. Escríbenos para verificar inventario o apartar.',
       allCategories: 'Todos los Productos',
       pickupBadge: 'Recoger en Estudio',
-      reserveBtn: 'Apartar por Mensaje',
+      reserveBtn: 'Apartar por mensaje',
       notOnlineNote:
         'Todos los suplementos y proteínas se adquieren directamente en nuestro estudio en Harlingen para garantizar autenticidad y orientación personalizada.',
     },
@@ -252,7 +252,7 @@ export const ui = {
       title: 'Promociones y Paquetes',
       subtitle:
         'Combinaciones de temporada y ahorros en HydraFaciales, paquetes de Terapia de Luz Roja y suplementos. Menciona el código al escribir o llamar.',
-      claimBtn: 'Reclamar por Mensaje',
+      claimBtn: 'Reclamar por mensaje',
       validThrough: 'Válido hasta',
       codeLabel: 'Menciona',
       emptyState:

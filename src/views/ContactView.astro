@@ -19,32 +19,32 @@ const cta = getBookingCta(lang);
   title={t.contactPage.title}
   description={t.contactPage.subtitle}
 >
-  <section class="bg-sand/65 border-b border-linen py-16 sm:py-22">
+  <section class="bg-sand border-b border-linen py-16 sm:py-22">
     <div class="section-container max-w-3xl space-y-4">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne-dark">
+      <p class="inline-block rounded-full bg-white/80 border border-linen px-4 py-1.5 text-xs font-semibold text-sage-dark">
         {siteConfig.location.street} · {siteConfig.location.city}, {siteConfig.location.state}
       </p>
       <h1 class="font-serif text-4xl sm:text-6xl font-medium text-espresso leading-[1.06]">
         {t.contactPage.title}
       </h1>
-      <p class="text-base text-taupe leading-relaxed">
+      <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
         {t.contactPage.subtitle}
       </p>
     </div>
   </section>
 
-  <section class="section-container py-16 sm:py-22 space-y-12">
+  <section class="section-container py-16 sm:py-22 space-y-10">
     <!-- Direct Scheduling Grid -->
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="bg-espresso text-ivory p-8 sm:p-10 space-y-5 flex flex-col justify-between">
+    <div class="grid md:grid-cols-2 gap-7">
+      <div class="rounded-3xl bg-sage-dark text-ivory p-8 sm:p-10 space-y-5 flex flex-col justify-between">
         <div class="space-y-3">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-champagne-light font-semibold">
-            SMS / Direct Text
-          </p>
+          <span class="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-champagne-light">
+            {isEs ? 'Mensaje directo (SMS)' : 'Direct text message'}
+          </span>
           <h2 class="font-serif text-3xl sm:text-4xl text-white font-medium">
             {t.contactPage.textCardTitle}
           </h2>
-          <p class="text-sm text-ivory/80 leading-relaxed">
+          <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">
             {t.contactPage.textCardDesc}
           </p>
         </div>
@@ -53,18 +53,18 @@ const cta = getBookingCta(lang);
             href={cta.href}
             target={cta.external ? '_blank' : undefined}
             rel={cta.external ? 'noopener noreferrer' : undefined}
-            class="inline-flex items-center justify-center bg-champagne px-7 py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso hover:bg-champagne-light transition-colors"
+            class="inline-flex items-center justify-center rounded-full bg-champagne-light px-7 py-3.5 text-sm font-semibold text-espresso hover:bg-white transition-colors"
           >
             {cta.label}
           </a>
         </div>
       </div>
 
-      <div class="bg-white border border-linen p-8 sm:p-10 space-y-5 flex flex-col justify-between">
+      <div class="rounded-3xl bg-white border border-linen p-8 sm:p-10 space-y-5 flex flex-col justify-between shadow-[0_6px_24px_-12px_rgba(51,41,35,0.08)]">
         <div class="space-y-3">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-champagne-dark font-semibold">
-            {isEs ? 'Teléfono Directo' : 'Direct Phone'}
-          </p>
+          <span class="inline-block rounded-full bg-sage-light px-3.5 py-1 text-xs font-semibold text-sage-dark">
+            {isEs ? 'Teléfono directo' : 'Direct phone'}
+          </span>
           <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-medium">
             {t.contactPage.callCardTitle}
           </h2>
@@ -84,12 +84,12 @@ const cta = getBookingCta(lang);
     {
       (siteConfig.booking.mode === 'vagaro' ||
         siteConfig.booking.showSecondaryVagaroLink) && (
-        <div class="bg-sand border border-linen p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="rounded-3xl bg-sand border border-linen p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="font-serif text-2xl font-medium text-espresso">
               {t.contactPage.vagaroCardTitle}
             </h2>
-            <p class="text-sm text-taupe mt-1">{t.contactPage.vagaroCardDesc}</p>
+            <p class="text-sm text-charcoal/80 mt-1">{t.contactPage.vagaroCardDesc}</p>
           </div>
           <a
             href={siteConfig.booking.vagaroUrl}
@@ -104,9 +104,9 @@ const cta = getBookingCta(lang);
     }
 
     <!-- Hours & Harlingen Location -->
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="bg-white border border-linen p-8 space-y-5">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-champagne-dark font-semibold">
+    <div class="grid md:grid-cols-2 gap-7">
+      <div class="rounded-2xl bg-white border border-linen p-8 space-y-5">
+        <p class="text-sm font-semibold text-sage-dark">
           {t.contactPage.hoursTitle}
         </p>
         <dl class="divide-y divide-linen text-sm">
@@ -123,9 +123,9 @@ const cta = getBookingCta(lang);
         </dl>
       </div>
 
-      <div class="bg-white border border-linen p-8 space-y-5 flex flex-col justify-between">
-        <div class="space-y-3">
-          <p class="text-[11px] uppercase tracking-[0.22em] text-champagne-dark font-semibold">
+      <div class="rounded-2xl bg-white border border-linen p-8 space-y-5 flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <p class="text-sm font-semibold text-sage-dark">
             {t.contactPage.locationTitle}
           </p>
           <p class="font-serif text-2xl text-espresso">
@@ -153,15 +153,15 @@ const cta = getBookingCta(lang);
     </div>
 
     <!-- Google Reviews Invitation Band -->
-    <div class="bg-sand/70 border border-linen p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="rounded-3xl bg-sand/75 border border-linen p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="space-y-1.5 max-w-xl">
-        <p class="text-[11px] uppercase tracking-[0.2em] text-champagne-dark font-semibold">
-          Google Reviews · 5.0 ★★★★★
+        <p class="text-sm font-semibold text-sage-dark">
+          Google Reviews · 5.0 <span class="text-champagne">★★★★★</span>
         </p>
         <h2 class="font-serif text-3xl font-medium text-espresso">
           {t.contactPage.reviewCardTitle}
         </h2>
-        <p class="text-sm text-taupe leading-relaxed">
+        <p class="text-sm text-charcoal/80 leading-relaxed">
           {t.contactPage.reviewCardDesc}
         </p>
       </div>
@@ -176,7 +176,7 @@ const cta = getBookingCta(lang);
     </div>
 
     <!-- Quiet Privacy Reminder -->
-    <div class="border-t border-linen pt-6 text-xs text-taupe leading-relaxed max-w-3xl">
+    <div class="rounded-2xl bg-sage-light/60 border border-linen p-5 text-xs sm:text-sm text-charcoal/80 leading-relaxed max-w-3xl">
       <p>{t.contactPage.privacyReminder}</p>
     </div>
   </section>

@@ -31,11 +31,11 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
   title={t.productsPage.title}
   description={t.productsPage.subtitle}
 >
-  <!-- Warm Editorial Page Hero -->
+  <!-- Warm Cozy Page Hero -->
   <section class="bg-sand border-b border-linen py-16 sm:py-22">
     <div class="section-container grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">
+        <p class="inline-block rounded-full bg-white/80 border border-linen px-4 py-1.5 text-xs font-semibold text-sage-dark">
           {siteConfig.name} · Harlingen, TX
         </p>
         <h1 class="font-serif text-4xl sm:text-6xl font-medium text-espresso leading-[1.06]">
@@ -48,14 +48,14 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
           {isEs ? '¿Buscas un sabor o suplemento específico? Llama al ' : 'Looking for a specific flavor or formula? Call '}
           <a
             href={getTelHref()}
-            class="font-semibold text-espresso underline underline-offset-4 decoration-champagne whitespace-nowrap"
+            class="font-semibold text-espresso underline underline-offset-4 decoration-sage/60 whitespace-nowrap"
           >
             {siteConfig.contact.phoneDisplay}
           </a>
         </p>
       </div>
       <div class="lg:col-span-5">
-        <div class="overflow-hidden bg-linen aspect-[4/3]">
+        <div class="overflow-hidden rounded-3xl bg-linen aspect-[4/3] border border-linen">
           <Image
             src={skincareShelfImg}
             alt={isEs ? 'Estante de suplementos y bienestar en estudio' : 'In-studio supplement and wellness shelf'}
@@ -71,22 +71,21 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
     </div>
   </section>
 
-  <!-- Clear Jump-to-Brand Bar -->
+  <!-- Simple Jump-to-Brand Bar -->
   <div class="bg-ivory border-b border-linen">
     <nav
       aria-label={isEs ? 'Ir a marca de suplementos' : 'Jump to supplement brand'}
-      class="section-container py-5 flex flex-wrap items-center gap-3"
+      class="section-container py-5 flex flex-wrap items-center gap-2.5"
     >
-      <span class="text-xs uppercase tracking-[0.16em] text-taupe font-semibold mr-1">
-        {isEs ? 'Ir a marca:' : 'Jump to:'}
+      <span class="text-xs font-semibold text-taupe mr-1">
+        {isEs ? 'Ir a:' : 'Jump to:'}
       </span>
       {
-        categories.map((cat, idx) => (
+        categories.map((cat) => (
           <a
             href={`#${cat}`}
-            class="px-4 py-2 text-xs uppercase tracking-[0.14em] font-semibold border border-linen bg-white text-espresso hover:border-espresso transition-colors"
+            class="rounded-full px-4 py-2 text-xs font-semibold border border-linen bg-white text-espresso hover:border-sage hover:bg-sage-light/60 transition-colors"
           >
-            <span class="text-champagne-dark mr-1.5">0{idx + 1}</span>
             {productCategories[cat][lang]}
           </a>
         ))
@@ -94,13 +93,12 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
     </nav>
   </div>
 
-  <!-- CHAPTER 01: PURE ENCAPSULATIONS -->
+  <!-- PURE ENCAPSULATIONS -->
   <section id="pure-encapsulations" class="scroll-mt-24 bg-ivory border-b border-linen py-16 sm:py-24">
-    <div class="section-container space-y-14">
-      <!-- Editorial Brand Story Spread -->
+    <div class="section-container space-y-12">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div class="lg:col-span-5">
-          <div class="overflow-hidden bg-sand aspect-[4/3]">
+          <div class="overflow-hidden rounded-3xl bg-sand aspect-[4/3] border border-linen">
             <Image
               src={supplementsCapsulesImg}
               alt={isEs
@@ -117,14 +115,10 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
         </div>
 
         <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="font-serif text-3xl text-champagne-dark font-medium leading-none">01</span>
-            <span class="h-px w-10 bg-champagne" />
-            <span class="text-xs uppercase tracking-[0.18em] text-taupe font-semibold">
-              {isEs ? 'Vitaminas de Grado Profesional' : 'Practitioner-Grade Vitamins'}
-            </span>
-          </div>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-[1.08]">
+          <span class="inline-block rounded-full bg-sage-light text-sage-dark px-3.5 py-1 text-xs font-semibold">
+            {isEs ? 'Vitaminas de grado profesional' : 'Practitioner-grade vitamins'}
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso leading-[1.08]">
             Pure Encapsulations®
           </h2>
           <p class="text-base text-charcoal/85 leading-relaxed max-w-2xl">
@@ -135,7 +129,6 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
         </div>
       </div>
 
-      <!-- Tactile Framed Product Cards -->
       <div class="grid md:grid-cols-3 gap-7">
         {
           pureProducts.map((product) => {
@@ -143,11 +136,10 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
               ? `Hola ${siteConfig.name}, me gustaría verificar disponibilidad o apartar: ${product.brand} ${product.name.es} (${product.price}).`
               : `Hi ${siteConfig.name}, I'd like to check stock or reserve for pickup: ${product.brand} ${product.name.en} (${product.price}).`;
             return (
-              <article class="bg-white border border-linen flex flex-col justify-between transition-colors hover:border-champagne">
+              <article class="rounded-2xl overflow-hidden bg-white border border-linen flex flex-col justify-between transition-colors hover:border-sage/50 shadow-[0_4px_18px_-12px_rgba(51,41,35,0.08)]">
                 <div>
-                  <!-- Warm Sand Benefit Strip -->
-                  <div class="bg-sand/70 border-b border-linen px-6 py-3.5 flex items-center justify-between gap-3">
-                    <span class="text-xs font-semibold text-champagne-dark">
+                  <div class="bg-sage-light/70 border-b border-linen px-6 py-3.5 flex items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-sage-dark">
                       {product.skinType[lang]}
                     </span>
                     <span class="text-xs text-taupe whitespace-nowrap">
@@ -156,7 +148,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
                   </div>
 
                   <div class="p-6 sm:p-7 space-y-3">
-                    <h3 class="font-serif text-2xl sm:text-[1.75rem] font-medium text-espresso leading-snug">
+                    <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-espresso leading-snug">
                       {product.name[lang]}
                     </h3>
                     <p class="text-sm text-charcoal/80 leading-relaxed">
@@ -174,7 +166,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
                   <p class="font-serif text-3xl font-medium text-espresso leading-none">
                     {product.price}
                   </p>
-                  <a href={getSmsHref(smsMsg)} class="btn-outline !py-2 !px-4">
+                  <a href={getSmsHref(smsMsg)} class="btn-outline !py-2 !px-4 !text-xs">
                     {t.productsPage.reserveBtn}
                   </a>
                 </div>
@@ -186,19 +178,19 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
     </div>
   </section>
 
-  <!-- WARM HUMAN INTERLUDE BAND (Breaks visual monotony & tells the studio story) -->
-  <section class="bg-espresso text-ivory py-16 sm:py-20">
+  <!-- WARM INTERLUDE BAND -->
+  <section class="bg-sage-dark text-ivory py-16 sm:py-20">
     <div class="section-container grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-8 space-y-3">
-        <p class="text-xs uppercase tracking-[0.22em] text-champagne-light font-semibold">
-          {isEs ? 'Compra Local en Harlingen' : 'Why Shop Our Studio Shelf'}
+        <p class="text-sm font-semibold text-champagne-light">
+          {isEs ? 'Compra local en Harlingen' : 'Why shop our studio shelf'}
         </p>
         <h2 class="font-serif text-3xl sm:text-4xl text-white font-medium leading-snug">
           {isEs
             ? '¿No sabes qué vitamina o proteína elegir? Pasa por un té y platicamos.'
             : 'Skip the guesswork online. Stop in for a cup of tea and browse in person.'}
         </h2>
-        <p class="text-sm sm:text-base text-ivory/80 leading-relaxed max-w-2xl">
+        <p class="text-sm sm:text-base text-ivory/85 leading-relaxed max-w-2xl">
           {isEs
             ? 'No necesitas cita para visitar nuestra estantería en 1901 Bell St. Te ayudamos a elegir fórmulas auténticas y frescas adaptadas a tu rutina diaria.'
             : 'You never need an appointment to shop our supplement cabinet at 1901 Bell St. Drop in during studio hours, ask real questions, and pick up authentic stock straight off our shelf.'}
@@ -207,7 +199,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
       <div class="lg:col-span-4 lg:text-right">
         <a
           href={getTelHref()}
-          class="inline-flex items-center justify-center bg-champagne px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold text-espresso hover:bg-champagne-light transition-colors whitespace-nowrap"
+          class="inline-flex items-center justify-center rounded-full bg-champagne-light px-7 py-3.5 text-sm font-semibold text-espresso hover:bg-white transition-colors whitespace-nowrap"
         >
           {isEs ? 'Llamar' : 'Call'} {siteConfig.contact.phoneDisplay}
         </a>
@@ -215,20 +207,15 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
     </div>
   </section>
 
-  <!-- CHAPTER 02: EARTH FED MUSCLE -->
-  <section id="earth-fed-muscle" class="scroll-mt-24 bg-sand/65 border-b border-linen py-16 sm:py-24">
-    <div class="section-container space-y-14">
-      <!-- Reversed Editorial Brand Story Spread -->
+  <!-- EARTH FED MUSCLE -->
+  <section id="earth-fed-muscle" class="scroll-mt-24 bg-sand/70 border-b border-linen py-16 sm:py-24">
+    <div class="section-container space-y-12">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="font-serif text-3xl text-champagne-dark font-medium leading-none">02</span>
-            <span class="h-px w-10 bg-champagne" />
-            <span class="text-xs uppercase tracking-[0.18em] text-taupe font-semibold">
-              {isEs ? 'Nutrición Limpia de Libre Pastoreo' : 'Clean Grass-Fed Nutrition'}
-            </span>
-          </div>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-[1.08]">
+          <span class="inline-block rounded-full bg-champagne-light text-champagne-dark px-3.5 py-1 text-xs font-semibold">
+            {isEs ? 'Nutrición limpia de libre pastoreo' : 'Clean grass-fed nutrition'}
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso leading-[1.08]">
             Earth Fed Muscle®
           </h2>
           <p class="text-base text-charcoal/85 leading-relaxed max-w-2xl">
@@ -239,7 +226,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
         </div>
 
         <div class="lg:col-span-5 order-1 lg:order-2">
-          <div class="overflow-hidden bg-linen aspect-[4/3]">
+          <div class="overflow-hidden rounded-3xl bg-linen aspect-[4/3] border border-linen">
             <Image
               src={proteinWellnessImg}
               alt={isEs
@@ -256,7 +243,6 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
         </div>
       </div>
 
-      <!-- Tactile Framed Protein Cards -->
       <div class="grid md:grid-cols-3 gap-7">
         {
           efmProducts.map((product) => {
@@ -264,10 +250,9 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
               ? `Hola ${siteConfig.name}, me gustaría verificar disponibilidad o apartar: ${product.brand} ${product.name.es} (${product.price}).`
               : `Hi ${siteConfig.name}, I'd like to check stock or reserve for pickup: ${product.brand} ${product.name.en} (${product.price}).`;
             return (
-              <article class="bg-white border border-linen flex flex-col justify-between transition-colors hover:border-champagne">
+              <article class="rounded-2xl overflow-hidden bg-white border border-linen flex flex-col justify-between transition-colors hover:border-champagne shadow-[0_4px_18px_-12px_rgba(51,41,35,0.08)]">
                 <div>
-                  <!-- Warm Champagne-Tinted Benefit Strip -->
-                  <div class="bg-champagne-light/55 border-b border-linen px-6 py-3.5 flex items-center justify-between gap-3">
+                  <div class="bg-champagne-light/70 border-b border-linen px-6 py-3.5 flex items-center justify-between gap-3">
                     <span class="text-xs font-semibold text-champagne-dark">
                       {product.skinType[lang]}
                     </span>
@@ -277,7 +262,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
                   </div>
 
                   <div class="p-6 sm:p-7 space-y-3">
-                    <h3 class="font-serif text-2xl sm:text-[1.75rem] font-medium text-espresso leading-snug">
+                    <h3 class="font-serif text-2xl sm:text-[1.7rem] font-medium text-espresso leading-snug">
                       {product.name[lang]}
                     </h3>
                     <p class="text-sm text-charcoal/80 leading-relaxed">
@@ -295,7 +280,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
                   <p class="font-serif text-3xl font-medium text-espresso leading-none">
                     {product.price}
                   </p>
-                  <a href={getSmsHref(smsMsg)} class="btn-outline !py-2 !px-4">
+                  <a href={getSmsHref(smsMsg)} class="btn-outline !py-2 !px-4 !text-xs">
                     {t.productsPage.reserveBtn}
                   </a>
                 </div>
@@ -310,7 +295,7 @@ const categories: ProductCategory[] = ['pure-encapsulations', 'earth-fed-muscle'
   <!-- In-Studio Pickup & FDA Supplement Disclaimer -->
   <section class="bg-ivory py-14">
     <div class="section-container max-w-3xl space-y-2.5 text-sm text-charcoal/80">
-      <p class="text-xs uppercase tracking-[0.18em] text-espresso font-semibold">
+      <p class="text-sm font-semibold text-sage-dark">
         {t.productsPage.pickupBadge} · 1901 Bell St, Ste A, Harlingen
       </p>
       <p>{t.productsPage.notOnlineNote}</p>

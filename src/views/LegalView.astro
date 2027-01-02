@@ -18,22 +18,22 @@ const isEs = lang === 'es';
   title={t.legalPage.title}
   description={t.legalPage.subtitle}
 >
-  <section class="bg-sand/65 border-b border-linen py-16">
+  <section class="bg-sand border-b border-linen py-16">
     <div class="section-container max-w-3xl space-y-3">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne-dark">
+      <p class="inline-block rounded-full bg-white/80 border border-linen px-4 py-1.5 text-xs font-semibold text-sage-dark">
         {siteConfig.name}
       </p>
       <h1 class="font-serif text-4xl sm:text-5xl font-medium text-espresso">
         {t.legalPage.title}
       </h1>
-      <p class="text-base text-taupe">{t.legalPage.subtitle}</p>
+      <p class="text-base text-charcoal/85">{t.legalPage.subtitle}</p>
     </div>
   </section>
 
-  <section class="section-container py-16 max-w-3xl space-y-10 text-sm sm:text-base text-charcoal leading-relaxed">
-    <div class="space-y-3 border-b border-linen pb-8">
+  <section class="section-container py-16 max-w-3xl space-y-6 text-sm sm:text-base text-charcoal leading-relaxed">
+    <div class="rounded-2xl bg-white border border-linen p-7 space-y-3">
       <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
-        {isEs ? '1. Privacidad del Sitio Web (Cero Datos Médicos)' : '1. Website Privacy Policy (Zero-PHI Storefront)'}
+        {isEs ? '1. Privacidad del sitio web (cero datos médicos)' : '1. Website privacy policy (Zero-PHI storefront)'}
       </h2>
       <p>
         {isEs
@@ -42,23 +42,23 @@ const isEs = lang === 'es';
       </p>
     </div>
 
-    <div class="space-y-3 border-b border-linen pb-8">
+    <div class="rounded-2xl bg-white border border-linen p-7 space-y-3">
       <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
-        {isEs ? '2. Aviso sobre Suplementos Alimenticios (FDA)' : '2. Dietary Supplement Disclaimer (FDA)'}
+        {isEs ? '2. Aviso sobre suplementos alimenticios (FDA)' : '2. Dietary supplement disclaimer (FDA)'}
       </h2>
       <p>{siteConfig.compliance.fdaSupplementDisclaimer[lang]}</p>
     </div>
 
-    <div class="space-y-3 border-b border-linen pb-8">
+    <div class="rounded-2xl bg-white border border-linen p-7 space-y-3">
       <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
-        {isEs ? '3. Especialistas en Cabina Independiente' : '3. Independent Studio Suite Partners'}
+        {isEs ? '3. Especialistas en cabina independiente' : '3. Independent studio suite partners'}
       </h2>
       <p>{siteConfig.compliance.independentPartnersNotice[lang]}</p>
     </div>
 
-    <div class="space-y-3">
+    <div class="rounded-2xl bg-white border border-linen p-7 space-y-3">
       <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso">
-        {isEs ? '4. Citas Médicas (NP), Supervisión y Resultados' : '4. Nurse Practitioner Injectables & Results Notice'}
+        {isEs ? '4. Citas médicas (NP), supervisión y resultados' : '4. Nurse Practitioner injectables & results notice'}
       </h2>
       <p>{siteConfig.compliance.npSupervisionStatement[lang]}</p>
       {siteConfig.compliance.medicalDirector && (

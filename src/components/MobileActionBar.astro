@@ -11,11 +11,11 @@ const t = getUi(lang);
 const bookingCta = getBookingCta(lang);
 ---
 
-<div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-ivory border-t border-linen">
-  <div class="grid grid-cols-2 divide-x divide-linen">
+<div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-ivory/95 backdrop-blur-md border-t border-linen px-4 py-2.5">
+  <div class="grid grid-cols-2 gap-3">
     <a
       href={getTelHref()}
-      class="flex items-center justify-center py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso bg-ivory"
+      class="flex items-center justify-center rounded-full border border-linen bg-white py-2.5 text-sm font-semibold text-espresso"
     >
       {t.mobileBar.call}
     </a>
@@ -23,7 +23,7 @@ const bookingCta = getBookingCta(lang);
       href={bookingCta.href}
       target={bookingCta.external ? '_blank' : undefined}
       rel={bookingCta.external ? 'noopener noreferrer' : undefined}
-      class="flex items-center justify-center py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-ivory bg-espresso"
+      class="flex items-center justify-center rounded-full bg-sage py-2.5 text-sm font-semibold text-ivory"
     >
       {bookingCta.external ? t.mobileBar.book : t.mobileBar.text}
     </a>

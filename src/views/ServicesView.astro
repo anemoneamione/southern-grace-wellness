@@ -24,10 +24,10 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
   title={t.servicesPage.title}
   description={t.servicesPage.subtitle}
 >
-  <!-- Page Header -->
+  <!-- Warm Page Header -->
   <section class="bg-sand border-b border-linen py-16 sm:py-22">
     <div class="section-container max-w-3xl space-y-4">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">
+      <p class="inline-block rounded-full bg-white/80 border border-linen px-4 py-1.5 text-xs font-semibold text-sage-dark">
         {siteConfig.name} · {siteConfig.location.city}, {siteConfig.location.state}
       </p>
       <h1 class="font-serif text-4xl sm:text-6xl font-medium text-espresso leading-[1.06]">
@@ -40,7 +40,7 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
         {isEs ? '¿Prefieres llamar? Llámanos al ' : 'Prefer to talk? Call us directly at '}
         <a
           href={getTelHref()}
-          class="font-semibold text-espresso underline underline-offset-4 decoration-champagne whitespace-nowrap"
+          class="font-semibold text-espresso underline underline-offset-4 decoration-sage/60 whitespace-nowrap"
         >
           {siteConfig.contact.phoneDisplay}
         </a>
@@ -48,22 +48,21 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
     </div>
   </section>
 
-  <!-- Clear Jump-to-Chapter Bar -->
+  <!-- Simple Jump-to Links (Nothing ever disappears) -->
   <div class="bg-ivory border-b border-linen">
     <nav
       aria-label={isEs ? 'Ir a categoría de servicios' : 'Jump to service category'}
-      class="section-container py-5 flex flex-wrap items-center gap-3"
+      class="section-container py-5 flex flex-wrap items-center gap-2.5"
     >
-      <span class="text-xs uppercase tracking-[0.16em] text-taupe font-semibold mr-1">
-        {isEs ? 'Ir a sección:' : 'Jump to:'}
+      <span class="text-xs font-semibold text-taupe mr-1">
+        {isEs ? 'Ir a:' : 'Jump to:'}
       </span>
       {
-        categories.map((cat, idx) => (
+        categories.map((cat) => (
           <a
             href={`#${cat}`}
-            class="px-4 py-2 text-xs uppercase tracking-[0.14em] font-semibold border border-linen bg-white text-espresso hover:border-espresso transition-colors"
+            class="rounded-full px-4 py-2 text-xs font-semibold border border-linen bg-white text-espresso hover:border-sage hover:bg-sage-light/60 transition-colors"
           >
-            <span class="text-champagne-dark mr-1.5">0{idx + 1}</span>
             {serviceCategories[cat][lang]}
           </a>
         ))
@@ -71,7 +70,7 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
     </nav>
   </div>
 
-  <!-- Full-Width Alternating Chapter Bands (Unmistakable Category vs. Treatment Hierarchy) -->
+  <!-- Open Grouped Alternating Sections -->
   <div>
     {
       categories.map((cat, idx) => {
@@ -82,26 +81,20 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
             id={cat}
             class:list={[
               'scroll-mt-24 py-16 sm:py-22 border-b border-linen',
-              isTinted ? 'bg-sand/65' : 'bg-ivory',
+              isTinted ? 'bg-sand/70' : 'bg-ivory',
             ]}
           >
             <div class="section-container grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <!-- Left Column: Distinct Numbered Category Chapter Header -->
+              <!-- Left Column: Cozy Category Header -->
               <div class="lg:col-span-4 space-y-4">
-                <div class="flex items-center gap-3">
-                  <span class="font-serif text-3xl text-champagne-dark font-medium leading-none">
-                    0{idx + 1}
-                  </span>
-                  <span class="h-px w-10 bg-champagne" />
-                  <span class="text-xs uppercase tracking-[0.18em] text-taupe font-semibold">
-                    {catServices.length}{' '}
-                    {catServices.length === 1
-                      ? isEs ? 'Opción' : 'Option'
-                      : isEs ? 'Opciones' : 'Options'}
-                  </span>
-                </div>
+                <span class="inline-block rounded-full bg-sage-light text-sage-dark px-3.5 py-1 text-xs font-semibold">
+                  {catServices.length}{' '}
+                  {catServices.length === 1
+                    ? isEs ? 'opción' : 'option'
+                    : isEs ? 'opciones' : 'options'}
+                </span>
 
-                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-[1.1]">
+                <h2 class="font-serif text-3xl sm:text-4xl font-medium text-espresso leading-[1.12]">
                   {serviceCategories[cat][lang]}
                 </h2>
 
@@ -110,20 +103,20 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
                 </p>
 
                 {cat === 'injectables' && (
-                  <p class="text-xs text-taupe border-l-2 border-champagne pl-3.5 py-0.5 leading-relaxed">
+                  <p class="text-xs text-charcoal/80 rounded-2xl bg-white/80 border border-linen p-4 leading-relaxed">
                     {siteConfig.compliance.npSupervisionStatement[lang]}
                   </p>
                 )}
               </div>
 
-              <!-- Right Column: Framed Architectural Menu Sheet Grouping All Services in This Chapter -->
-              <div class="lg:col-span-8 bg-white border border-linen px-6 sm:px-9 divide-y divide-linen shadow-[0_1px_3px_rgba(28,25,23,0.03)]">
+              <!-- Right Column: Soft Rounded White Menu Sheet -->
+              <div class="lg:col-span-8 rounded-3xl bg-white border border-linen px-6 sm:px-9 divide-y divide-linen shadow-[0_6px_24px_-12px_rgba(51,41,35,0.08)]">
                 {catServices.map((service) => {
                   const cta = getBookingCta(lang, service.name[lang]);
                   return (
                     <article class="py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                       <div class="space-y-2 max-w-xl">
-                        <p class="text-xs uppercase tracking-[0.14em] text-champagne-dark font-semibold">
+                        <p class="text-xs font-semibold text-champagne-dark">
                           {service.duration}
                           {service.providerNote && ` · ${service.providerNote[lang]}`}
                         </p>
@@ -135,7 +128,7 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
                         </p>
                       </div>
 
-                      <div class="sm:text-right shrink-0 flex sm:flex-col items-baseline sm:items-end justify-between gap-4 pt-1 sm:pt-0">
+                      <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-4 pt-1 sm:pt-0">
                         <div>
                           <p class="font-serif text-3xl font-medium text-espresso leading-none">
                             {service.price}
@@ -148,7 +141,7 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
                           href={cta.href}
                           target={cta.external ? '_blank' : undefined}
                           rel={cta.external ? 'noopener noreferrer' : undefined}
-                          class="btn-outline !py-2.5 !px-5 whitespace-nowrap"
+                          class="btn-outline !py-2 !px-5 !text-xs whitespace-nowrap"
                         >
                           {cta.external ? cta.label : t.servicesPage.inquireBtn}
                         </a>
@@ -165,15 +158,15 @@ const categories = Object.keys(serviceCategories) as ServiceCategory[];
   </div>
 
   <!-- Grounded Bottom Pricing & Clinical Notice Band -->
-  <section class="bg-espresso text-ivory/90 py-14">
+  <section class="bg-sage-dark text-ivory/90 py-14">
     <div class="section-container max-w-4xl space-y-3">
-      <p class="text-xs uppercase tracking-[0.2em] text-champagne-light font-semibold">
-        {isEs ? 'Notas sobre Precios y Citas Médicas' : 'Pricing & Clinical Appointment Notes'}
+      <p class="text-sm font-semibold text-champagne-light">
+        {isEs ? 'Notas sobre precios y citas médicas' : 'Pricing & clinical appointment notes'}
       </p>
       <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">
         {t.servicesPage.pricingNote}
       </p>
-      <p class="text-xs text-ivory/65 leading-relaxed">
+      <p class="text-xs text-ivory/70 leading-relaxed">
         {siteConfig.compliance.resultsDisclaimer[lang]}
       </p>
     </div>
